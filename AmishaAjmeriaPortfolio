@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume | Amisha Ajmeria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The application is designed as an interactive dashboard, moving away from a traditional linear resume format. It features a main navigation, a prominent summary, an interactive skills visualization section, a deep-dive into key professional achievements, and sections for education and certifications. This structure was chosen to allow non-linear exploration, enabling a recruiter to quickly grasp key qualifications and quantified impacts through visual data and interactive elements. The user flow encourages clicking and hovering to reveal connections between skills and experience, making the content more engaging and memorable than a static document. -->
+    <!-- Visualization & Content Choices: 
+        - Professional Summary (Text): Goal is to inform. Presented as a clear, concise paragraph to provide an immediate overview of the candidate's profile.
+        - Skills (Interactive Charts): Goal is to organize and compare. Financial/Technical skills are shown in a Radar chart to visualize balanced strengths. Data/Tools are in a Bar chart for direct comparison. Professional skills are listed for clarity. Interaction involves buttons to switch between chart views. This is justified as it turns a simple list into an engaging data exploration tool. Implemented with Chart.js on Canvas.
+        - Key Metrics (Dynamic Stats): Goal is to inform and impress. Quantified achievements are pulled out into large, bold "Key Performance Indicator" cards for immediate impact. Interaction includes a hover effect to show context. Justified as it highlights the most critical results for quick scanning. Implemented with HTML/CSS.
+        - Professional Experience (Interactive Cards): Goal is to detail and relate. Each achievement is a card. Interaction involves highlighting the card on hover. This connects her specific actions to her skillset. Justified as it breaks down dense information and encourages user engagement. Implemented with HTML/CSS and JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333D45;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link.active {
+            color: #3B82F6;
+            border-bottom-color: #3B82F6;
+        }
+        .nav-link:hover {
+            color: #3B82F6;
+        }
+        .kpi-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .experience-card {
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .experience-card:hover {
+            background-color: #FFFFFF;
+            border-color: #DBEAFE;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">Amisha Ajmeria</h1>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#summary" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Summary</a>
+                <a href="#skills" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Skills</a>
+                <a href="#experience" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Experience</a>
+                <a href="#education" class="nav-link text-gray-600 border-b-2 border-transparent pb-1">Education</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="summary" class="mb-16 scroll-mt-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Aspiring Financial Analyst</h2>
+                <p class="text-lg text-gray-600">
+                    Proficient in financial modelling, forecasting, budgeting, and variance analysis. Seeking to leverage a strong foundation in economics, accounting, and finance to drive strategic decision-making. Experienced in supporting finance teams through business analysis, data interpretation, and process improvement initiatives. Committed to accuracy, compliance, and ethical financial practices, with hands-on skills in financial reporting, Excel-based analysis, SQL, and Power BI.
+                </p>
+            </div>
+        </section>
+
+        <section id="kpis" class="mb-16 scroll-mt-24 text-center">
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Key Performance Highlights</h3>
+             <p class="text-md text-gray-500 mb-8 max-w-2xl mx-auto">During my internship, I focused on tangible outcomes. The following metrics represent the core impact of my work in process optimization, compliance, and risk assessment. Hover over a card to see the context.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="kpi-card bg-white p-6 rounded-lg shadow-md border border-gray-200" title="Reduced payment delays by 15% through optimized invoice management and payment reconciliation protocols.">
+                    <p class="text-4xl font-bold text-blue-500">15%</p>
+                    <p class="text-gray-600 mt-2">Reduction in Payment Delays</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-lg shadow-md border border-gray-200" title="Facilitated compliance for over 1,500+ end-to-end loan application processing.">
+                    <p class="text-4xl font-bold text-green-500">1,500+</p>
+                    <p class="text-gray-600 mt-2">Loan Applications Processed</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-lg shadow-md border border-gray-200" title="Identified 3 critical documentation errors, preventing potential compliance violations.">
+                    <p class="text-4xl font-bold text-red-500">3</p>
+                    <p class="text-gray-600 mt-2">Critical Errors Prevented</p>
+                </div>
+                <div class="kpi-card bg-white p-6 rounded-lg shadow-md border border-gray-200" title="Addressed 8+ action items identified in meetings to improve cross-functional processes.">
+                    <p class="text-4xl font-bold text-purple-500">8+</p>
+                    <p class="text-gray-600 mt-2">Process Improvements</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="mb-16 scroll-mt-24">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Interactive Skills Dashboard</h3>
+                <p class="text-md text-gray-500 mb-8 max-w-2xl mx-auto">This section provides a visual breakdown of my technical and professional capabilities. Use the buttons to switch between different skill categories and explore my proficiencies in financial analysis, data tools, and professional competencies.</p>
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button id="btn-financial" class="skill-btn bg-blue-500 text-white px-4 py-2 rounded-md">Financial & Technical</button>
+                    <button id="btn-data" class="skill-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-md">Data & Tools</button>
+                    <button id="btn-professional" class="skill-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-md">Professional</button>
+                </div>
+            </div>
+            <div id="financial-chart-container" class="chart-container">
+                <canvas id="financialSkillsChart"></canvas>
+            </div>
+            <div id="data-chart-container" class="chart-container hidden">
+                <canvas id="dataSkillsChart"></canvas>
+            </div>
+            <div id="professional-list-container" class="max-w-2xl mx-auto hidden bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <ul class="list-disc list-inside space-y-2 text-gray-700 text-left">
+                    <li>Workflow & Process Optimization</li>
+                    <li>Project Management</li>
+                    <li>Regulatory Compliance</li>
+                    <li>Cross-functional Communication</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-16 scroll-mt-24">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Professional Experience</h3>
+                 <p class="text-md text-gray-500 mb-8 max-w-2xl mx-auto">Here is a detailed look at my role as a Finance and Risk Intern at Jodo. Each card represents a significant achievement and demonstrates the practical application of my skills in a professional setting. Hover over any card for emphasis.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-gray-800">Finance and Risk Intern</h4>
+                    <p class="text-gray-500">Jodo | Durgapur, IN | Dec 2023 - June 2024</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="experience-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-700">Streamlined AP/AR Functions</p>
+                        <p class="text-gray-600 mt-2">Enhanced financial reporting reliability and reduced payment delays by 15% through optimized invoice management and payment reconciliation protocols.</p>
+                    </div>
+                    <div class="experience-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-700">Managed Loan Processing</p>
+                        <p class="text-gray-600 mt-2">Facilitated compliance for over 1,500+ end-to-end loan application processes by meticulously gathering and reviewing borrower documentation.</p>
+                    </div>
+                    <div class="experience-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-700">Prevented Compliance Violations</p>
+                        <p class="text-gray-600 mt-2">Identified 3 critical documentation errors during continuous loan document monitoring, directly preventing potential compliance violations and financial risk exposure.</p>
+                    </div>
+                    <div class="experience-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-700">Optimized Credit Risk Assessment</p>
+                        <p class="text-gray-600 mt-2">Conducted in-depth analysis of borrower repayment patterns for top Educational Institutions, contributing to stronger portfolio quality.</p>
+                    </div>
+                    <div class="experience-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-700">Spearheaded Process Improvements</p>
+                        <p class="text-gray-600 mt-2">Addressed 8+ action items from cross-functional meetings, increasing inter-departmental efficiency between Finance, Sales, and Product.</p>
+                    </div>
+                    <div class="experience-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-700">Enhanced Application Process</p>
+                        <p class="text-gray-600 mt-2">Informed three key process improvements to the loan application system by collecting and analyzing customer feedback for a smoother borrower experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="education" class="scroll-mt-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="text-center md:text-left">
+                     <h3 class="text-2xl font-bold text-gray-800 mb-2">Education & Certifications</h3>
+                    <p class="text-md text-gray-500 mb-8 max-w-xl">My academic background in Accounting and Finance, combined with targeted professional certifications, provides a strong theoretical and practical foundation for a career in financial analysis.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200 text-left">
+                        <h4 class="font-semibold text-lg text-gray-800">Bankura Sammilani College</h4>
+                        <p class="text-gray-600">Bachelor of Accountancy: Accounting and Finance</p>
+                        <p class="text-blue-500 font-medium">7.75 CGPA</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Key Certifications</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                             <span class="text-blue-500 font-bold mr-3 mt-1">&#10003;</span>
+                             <div>
+                                <p class="font-medium text-gray-700">Investment Banking Program – JPMorgan Chase</p>
+                                <p class="text-sm text-gray-500">Completed simulation including M&A assessment and DCF valuation modelling.</p>
+                             </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-blue-500 font-bold mr-3 mt-1">&#10003;</span>
+                             <div>
+                                <p class="font-medium text-gray-700">Risk Management & Emerging Risk – GRMI</p>
+                                <p class="text-sm text-gray-500">Gained insights into crisis management and regulatory compliance.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-bold mr-3 mt-1">&#10003;</span>
+                             <div>
+                                <p class="font-medium text-gray-700">EF SET English Certificate (C1 Advanced)</p>
+                                <p class="text-sm text-gray-500">Achieved Advanced level proficiency in English communication.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t mt-16">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-600">
+            <p>&copy; 2025 Amisha Ajmeria | ajmeriamishaj@gmail.com | 9749773673</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const financialSkillsData = {
+                labels: ['Financial Modelling', 'Budgeting & Forecasting', 'Variance Analysis', 'Financial Reporting', 'Credit & Risk Assessment', 'Auditing Procedures', 'Accounting Principles', 'DCF Valuation'],
+                datasets: [{
+                    label: 'Proficiency Level',
+                    data: [8, 9, 8, 9, 8, 7, 9, 8],
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
+                }]
+            };
+
+            const dataSkillsData = {
+                labels: ['SQL', 'Power BI', 'R', 'Quantitative Analysis', 'Data Evaluation', 'Advanced Excel'],
+                datasets: [{
+                    label: 'Skill Level',
+                    data: [8, 7, 6, 9, 8, 9],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.6)',
+                        'rgba(34, 197, 94, 0.6)',
+                        'rgba(168, 85, 247, 0.6)',
+                        'rgba(239, 68, 68, 0.6)',
+                        'rgba(245, 158, 11, 0.6)',
+                        'rgba(16, 185, 129, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(168, 85, 247, 1)',
+                        'rgba(239, 68, 68, 1)',
+                        'rgba(245, 158, 11, 1)',
+                        'rgba(16, 185, 129, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const chartOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+            };
+
+            const radarChartOptions = {
+                ...chartOptions,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        pointLabels: {
+                            font: {
+                                size: 12
+                            },
+                            color: '#333D45'
+                        },
+                        ticks: {
+                            backdropColor: 'transparent',
+                            stepSize: 2,
+                            max: 10,
+                            min: 0
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            };
+            
+            const barChartOptions = {
+                ...chartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                         max: 10
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            };
+
+
+            const financialCtx = document.getElementById('financialSkillsChart').getContext('2d');
+            const financialChart = new Chart(financialCtx, {
+                type: 'radar',
+                data: financialSkillsData,
+                options: radarChartOptions
+            });
+            
+            let dataChart;
+            const dataCtx = document.getElementById('dataSkillsChart').getContext('2d');
+
+            const skillBtns = document.querySelectorAll('.skill-btn');
+            const financialContainer = document.getElementById('financial-chart-container');
+            const dataContainer = document.getElementById('data-chart-container');
+            const professionalContainer = document.getElementById('professional-list-container');
+            
+            skillBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillBtns.forEach(b => {
+                        b.classList.remove('bg-blue-500', 'text-white');
+                        b.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    btn.classList.add('bg-blue-500', 'text-white');
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+
+                    financialContainer.classList.add('hidden');
+                    dataContainer.classList.add('hidden');
+                    professionalContainer.classList.add('hidden');
+                    
+                    if (btn.id === 'btn-financial') {
+                        financialContainer.classList.remove('hidden');
+                    } else if (btn.id === 'btn-data') {
+                        dataContainer.classList.remove('hidden');
+                        if (!dataChart) {
+                           dataChart = new Chart(dataCtx, { type: 'bar', data: dataSkillsData, options: barChartOptions });
+                        }
+                    } else if (btn.id === 'btn-professional') {
+                        professionalContainer.classList.remove('hidden');
+                    }
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 120) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
